@@ -207,9 +207,10 @@
         <div class="inner-border">
 
             <div class="nav-bar">
-                <a href="index.html" class="gold-btn gold-btn-outline">← Reader</a>
+                <a href="read.html" class="gold-btn gold-btn-outline">← Reader</a>
                 <span id="data-status" class="status-badge">Loading…</span>
             </div>
+
 
             <h1 class="page-title">Manage Duas</h1>
             <div class="gold-divider"></div>
@@ -219,6 +220,11 @@
                 <button type="button" id="btn-reload-server" class="gold-btn gold-btn-outline">Reload from server</button>
                 <button type="button" id="btn-sync" class="gold-btn gold-btn-outline">Sync now</button>
                 <button type="button" id="btn-export" class="gold-btn gold-btn-outline">Export dua.json</button>
+                <div class="settings-card">
+                    <h3>Import Duas from JSON</h3>
+                    <input type="file" id="json-import" accept=".json" class="form-control mb-2" />
+                    <button type="button" id="btn-import" class="gold-btn gold-btn-outline">Import JSON</button>
+                </div>
             </div>
 
             <div id="form-card" class="settings-card hidden">
@@ -417,6 +423,49 @@
                 DuaData.exportToFile();
                 showToast('dua.json downloaded');
             });
+
+            // Import from JSON functionality
+
+            // Import from JSON functionality (merge without deleting existing)
+            const jsonImportInput = document.getElementById('json-import');
+            const btnImport = document.getElementById('btn-import');
+            btnImport.addEventListener('click', async function () {
+                const file = jsonImportInput.files[0];
+                if (!file) { alert('Please select a JSON file to import.'); return; }
+                try {
+                    const text = await file.text();
+                    const data = JSON.parse(text);
+                    const normalized = data.map(d => ({
+                        id: d.id || 'dua-' + Date.now().toString(36),
+                        duaName: d.duaName || '',
+                        arabicText: d.arabicText || '',
+                        gujaratiArabicText: d.gujaratiArabicText || '',
+                        translationText: d.translationText || ''
+                    }));
+                    // Iterate and add/update each dua
+                    for (const dua of normalized) {
+                        try {
+                            // Try to add new Dua via POST
+                            await fetch('/api/duas', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(dua)
+                            });
+                        } catch (postErr) {
+                            // If POST fails (conflict), update existing via PUT
+                            await fetch(`/api/duas/${dua.id}`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(dua)
+                            });
+                        }
+                    }
+                    showToast('JSON imported and merged successfully');
+                } catch (e) {
+                    alert('Import failed: ' + e.message);
+                }
+            });
+
 
             document.getElementById('btn-reload-server').addEventListener('click', async function () {
                 if (DuaData.isModified() && !confirm('This will replace local edits with server data. Continue?')) {

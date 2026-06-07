@@ -1,8 +1,9 @@
-const CACHE_NAME = 'dua-reader-v2';
+const CACHE_NAME = 'dua-reader-v4';
 
 const APP_SHELL = [
     './',
     './index.html',
+    './read.html',
     './manage.html',
     './settings.html',
     './dua-data.js',
@@ -13,6 +14,7 @@ const APP_SHELL = [
     'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
     'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'
 ];
+
 
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const CDN_HOSTS = ['cdn.jsdelivr.net'];

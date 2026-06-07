@@ -232,7 +232,7 @@
         <div class="inner-border">
 
             <div class="nav-bar">
-                <a href="index.html" class="gold-btn gold-btn-outline" style="font-size: 0.85rem; padding: 0.35rem 0.9rem;">← Reader</a>
+                <a href="read.html" class="gold-btn gold-btn-outline" style="font-size: 0.85rem; padding: 0.35rem 0.9rem;">← Reader</a>
                 <div class="d-flex gap-2 align-items-center flex-wrap">
                     <a href="manage.html" class="gold-btn gold-btn-outline" style="font-size: 0.85rem; padding: 0.35rem 0.9rem;">Manage Duas</a>
                     <span class="text-muted small">Saved in browser</span>
@@ -306,6 +306,8 @@
                     </div>
                 </div>
 
+
+                
                 <div class="d-flex gap-2 justify-content-center flex-wrap mt-3">
                     <button type="submit" class="gold-btn">Save Settings</button>
                     <button type="button" id="btn-reset" class="gold-btn gold-btn-outline">Reset to Defaults</button>
@@ -439,6 +441,34 @@
                 DuaSettings.saveSettings(d);
                 showToast();
             });
+
+                // Import from JSON functionality
+                const jsonImportInput = document.getElementById('json-import');
+                const btnImport = document.getElementById('btn-import');
+                btnImport.addEventListener('click', async function () {
+                    const file = jsonImportInput.files[0];
+                    if (!file) { alert('Please select a JSON file to import.'); return; }
+                    try {
+                        const text = await file.text();
+                        const data = JSON.parse(text);
+                        // Normalize data to ensure required fields
+                        const normalized = data.map(d => ({
+                            id: d.id || 'dua-' + Date.now().toString(36),
+                            duaName: d.duaName || '',
+                            arabicText: d.arabicText || '',
+                            gujaratiArabicText: d.gujaratiArabicText || '',
+                            translationText: d.translationText || ''
+                        }));
+                        await fetch('/api/duas', {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(normalized)
+                        });
+                        showToast();
+                    } catch (e) {
+                        alert('Import failed: ' + e.message);
+                    }
+                });
 
             updatePreview();
         });
