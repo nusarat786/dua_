@@ -6,16 +6,19 @@ const DuaSettings = (function () {
         arabicFontSize: 'arabicFontSize',
         translationFontSize: 'translationFontSize',
         gujaratiArabicFontSize: 'gujaratiArabicFontSize',
+        duaNameFontSize: 'duaNameFontSize',
         arabicFontFamily: 'arabicFontFamily',
         translationFontFamily: 'translationFontFamily',
         gujaratiArabicFontFamily: 'gujaratiArabicFontFamily',
+        duaNameFontFamily: 'duaNameFontFamily',
         showArabic: 'showArabic',
         showGujaratiArabic: 'showGujaratiArabic',
-        showTranslation: 'showTranslation'
+        showTranslation: 'showTranslation',
     };
 
-    const FONT_SIZE_MIN = 28;
+    const FONT_SIZE_MIN = 1;
     const FONT_SIZE_MAX = 100;
+    const FONT_SIZE_DEFAULT = 24;
 
     const ARABIC_FONTS = [
         {
@@ -192,12 +195,14 @@ const DuaSettings = (function () {
         arabicFontFamily: 'scheherazade',
         gujaratiArabicFontFamily: 'gujarati',
         translationFontFamily: 'gujarati',
-        arabicFontSize: FONT_SIZE_MIN,
-        gujaratiArabicFontSize: FONT_SIZE_MIN,
-        translationFontSize: FONT_SIZE_MIN,
+        duaNameFontFamily: 'scheherazade',
+        arabicFontSize: FONT_SIZE_DEFAULT,
+        gujaratiArabicFontSize: FONT_SIZE_DEFAULT,
+        translationFontSize: FONT_SIZE_DEFAULT,
+        duaNameFontSize: FONT_SIZE_DEFAULT,
         showArabic: true,
         showGujaratiArabic: true,
-        showTranslation: true
+        showTranslation: true,
     };
 
     const PREVIEW = {
@@ -238,12 +243,14 @@ const DuaSettings = (function () {
             arabicFontFamily: localStorage.getItem(STORAGE_KEYS.arabicFontFamily) || DEFAULTS.arabicFontFamily,
             gujaratiArabicFontFamily: localStorage.getItem(STORAGE_KEYS.gujaratiArabicFontFamily) || DEFAULTS.gujaratiArabicFontFamily,
             translationFontFamily: localStorage.getItem(STORAGE_KEYS.translationFontFamily) || DEFAULTS.translationFontFamily,
+            duaNameFontFamily: localStorage.getItem(STORAGE_KEYS.duaNameFontFamily) || DEFAULTS.duaNameFontFamily,
             arabicFontSize: clampFontSize(localStorage.getItem(STORAGE_KEYS.arabicFontSize)),
             gujaratiArabicFontSize: clampFontSize(localStorage.getItem(STORAGE_KEYS.gujaratiArabicFontSize)),
             translationFontSize: clampFontSize(localStorage.getItem(STORAGE_KEYS.translationFontSize)),
+            duaNameFontSize: clampFontSize(localStorage.getItem(STORAGE_KEYS.duaNameFontSize)),
             showArabic: parseBool(localStorage.getItem(STORAGE_KEYS.showArabic), DEFAULTS.showArabic),
             showGujaratiArabic: parseBool(localStorage.getItem(STORAGE_KEYS.showGujaratiArabic), DEFAULTS.showGujaratiArabic),
-            showTranslation: parseBool(localStorage.getItem(STORAGE_KEYS.showTranslation), DEFAULTS.showTranslation)
+            showTranslation: parseBool(localStorage.getItem(STORAGE_KEYS.showTranslation), DEFAULTS.showTranslation),
         };
     }
 
@@ -251,9 +258,11 @@ const DuaSettings = (function () {
         localStorage.setItem(STORAGE_KEYS.arabicFontFamily, settings.arabicFontFamily);
         localStorage.setItem(STORAGE_KEYS.gujaratiArabicFontFamily, settings.gujaratiArabicFontFamily);
         localStorage.setItem(STORAGE_KEYS.translationFontFamily, settings.translationFontFamily);
+        localStorage.setItem(STORAGE_KEYS.duaNameFontFamily, settings.duaNameFontFamily);
         localStorage.setItem(STORAGE_KEYS.arabicFontSize, String(clampFontSize(settings.arabicFontSize)));
         localStorage.setItem(STORAGE_KEYS.gujaratiArabicFontSize, String(clampFontSize(settings.gujaratiArabicFontSize)));
         localStorage.setItem(STORAGE_KEYS.translationFontSize, String(clampFontSize(settings.translationFontSize)));
+        localStorage.setItem(STORAGE_KEYS.duaNameFontSize, String(clampFontSize(settings.duaNameFontSize)));
         localStorage.setItem(STORAGE_KEYS.showArabic, String(settings.showArabic));
         localStorage.setItem(STORAGE_KEYS.showGujaratiArabic, String(settings.showGujaratiArabic));
         localStorage.setItem(STORAGE_KEYS.showTranslation, String(settings.showTranslation));
@@ -269,6 +278,9 @@ const DuaSettings = (function () {
         if (!localStorage.getItem(STORAGE_KEYS.translationFontFamily)) {
             localStorage.setItem(STORAGE_KEYS.translationFontFamily, DEFAULTS.translationFontFamily);
         }
+        if (!localStorage.getItem(STORAGE_KEYS.duaNameFontFamily)) {
+            localStorage.setItem(STORAGE_KEYS.duaNameFontFamily, DEFAULTS.duaNameFontFamily);
+        }
         if (!localStorage.getItem(STORAGE_KEYS.arabicFontSize)) {
             localStorage.setItem(STORAGE_KEYS.arabicFontSize, String(DEFAULTS.arabicFontSize));
         }
@@ -277,6 +289,9 @@ const DuaSettings = (function () {
         }
         if (!localStorage.getItem(STORAGE_KEYS.translationFontSize)) {
             localStorage.setItem(STORAGE_KEYS.translationFontSize, String(DEFAULTS.translationFontSize));
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.duaNameFontSize)) {
+            localStorage.setItem(STORAGE_KEYS.duaNameFontSize, String(DEFAULTS.duaNameFontSize));
         }
         if (!localStorage.getItem(STORAGE_KEYS.showArabic)) {
             localStorage.setItem(STORAGE_KEYS.showArabic, String(DEFAULTS.showArabic));
@@ -293,6 +308,7 @@ const DuaSettings = (function () {
         const arabicFont = findArabicFont(settings.arabicFontFamily);
         const gujaratiArabicFont = findGujaratiArabicFont(settings.gujaratiArabicFontFamily);
         const translationFont = findTranslationFont(settings.translationFontFamily);
+        const duaNameFont = findArabicFont(settings.duaNameFontFamily);
 
         document.querySelectorAll('.arabic-text, .arabic-title').forEach(function (el) {
             el.style.fontFamily = arabicFont.family;
@@ -309,6 +325,11 @@ const DuaSettings = (function () {
         document.querySelectorAll('.translation-text').forEach(function (el) {
             el.style.fontFamily = translationFont.family;
             el.style.fontSize = settings.translationFontSize + 'px';
+        });
+
+        document.querySelectorAll('.dua-name').forEach(function (el) {
+            el.style.fontFamily = duaNameFont.family;
+            el.style.fontSize = settings.duaNameFontSize + 'px';
         });
     }
 

@@ -267,8 +267,8 @@
 
                     <label class="form-label" for="arabic-size">Default size</label>
                     <div class="d-flex align-items-center gap-2">
-                        <input type="range" id="arabic-size" class="form-range flex-grow-1" min="28" max="100" value="28">
-                        <span id="arabic-size-label" class="size-value">28</span>
+                        <input type="range" id="arabic-size" class="form-range flex-grow-1" min="1" max="100" value="24">
+                        <span id="arabic-size-label" class="size-value">24</span>
                     </div>
                 </div>
 
@@ -280,8 +280,8 @@
 
                     <label class="form-label" for="gujarati-arabic-size">Default size</label>
                     <div class="d-flex align-items-center gap-2">
-                        <input type="range" id="gujarati-arabic-size" class="form-range flex-grow-1" min="28" max="100" value="28">
-                        <span id="gujarati-arabic-size-label" class="size-value">28</span>
+                        <input type="range" id="gujarati-arabic-size" class="form-range flex-grow-1" min="1" max="100" value="24">
+                        <span id="gujarati-arabic-size-label" class="size-value">24</span>
                     </div>
                 </div>
 
@@ -292,10 +292,23 @@
 
                     <label class="form-label" for="translation-size">Default size</label>
                     <div class="d-flex align-items-center gap-2">
-                        <input type="range" id="translation-size" class="form-range flex-grow-1" min="28" max="100" value="28">
-                        <span id="translation-size-label" class="size-value">28</span>
+                        <input type="range" id="translation-size" class="form-range flex-grow-1" min="1" max="100" value="24">
+                        <span id="translation-size-label" class="size-value">24</span>
                     </div>
                 </div>
+
+                <div class="settings-card">
+                    <h3>Dua Name Font</h3>
+                    <label class="form-label" for="dua-name-font">Choose font</label>
+                    <select id="dua-name-font" class="form-select mb-3"></select>
+
+                    <label class="form-label" for="dua-name-size">Default size</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range" id="dua-name-size" class="form-range flex-grow-1" min="1" max="100" value="24">
+                        <span id="dua-name-size-label" class="size-value">24</span>
+                    </div>
+                </div>
+                
 
                 <div class="settings-card">
                     <h3>Live Preview</h3>
@@ -330,12 +343,16 @@
             const arabicFontSelect = document.getElementById('arabic-font');
             const gujaratiArabicFontSelect = document.getElementById('gujarati-arabic-font');
             const translationFontSelect = document.getElementById('translation-font');
+            const duaNameFontSelect = document.getElementById('dua-name-font');
+            
             const arabicSizeInput = document.getElementById('arabic-size');
             const gujaratiArabicSizeInput = document.getElementById('gujarati-arabic-size');
             const translationSizeInput = document.getElementById('translation-size');
+            const duaNameSizeInput = document.getElementById('dua-name-size');
             const arabicSizeLabel = document.getElementById('arabic-size-label');
             const gujaratiArabicSizeLabel = document.getElementById('gujarati-arabic-size-label');
             const translationSizeLabel = document.getElementById('translation-size-label');
+            const duaNameSizeLabel = document.getElementById('dua-name-size-label');
             const previewArabic = document.getElementById('preview-arabic');
             const previewGujaratiArabic = document.getElementById('preview-gujarati-arabic');
             const previewTranslation = document.getElementById('preview-translation');
@@ -345,7 +362,7 @@
             DuaSettings.ensureInitialized();
             const settings = DuaSettings.getSettings();
 
-            [arabicSizeInput, gujaratiArabicSizeInput, translationSizeInput].forEach(function (input) {
+            [arabicSizeInput, gujaratiArabicSizeInput, translationSizeInput, duaNameSizeInput].forEach(function (input) {
                 input.min = DuaSettings.FONT_SIZE_MIN;
                 input.max = DuaSettings.FONT_SIZE_MAX;
             });
@@ -357,13 +374,16 @@
             DuaSettings.populateSelect(arabicFontSelect, DuaSettings.ARABIC_FONTS, settings.arabicFontFamily);
             DuaSettings.populateSelect(gujaratiArabicFontSelect, DuaSettings.GUJARATI_ARABIC_FONTS, settings.gujaratiArabicFontFamily);
             DuaSettings.populateSelect(translationFontSelect, DuaSettings.TRANSLATION_FONTS, settings.translationFontFamily);
+            DuaSettings.populateSelect(duaNameFontSelect, DuaSettings.ARABIC_FONTS, settings.duaNameFontFamily);
 
             arabicSizeInput.value = settings.arabicFontSize;
             gujaratiArabicSizeInput.value = settings.gujaratiArabicFontSize;
             translationSizeInput.value = settings.translationFontSize;
+            duaNameSizeInput.value = settings.duaNameFontSize;
             arabicSizeLabel.textContent = settings.arabicFontSize;
             gujaratiArabicSizeLabel.textContent = settings.gujaratiArabicFontSize;
             translationSizeLabel.textContent = settings.translationFontSize;
+            duaNameSizeLabel.textContent = settings.duaNameFontSize;
 
             previewArabic.textContent = DuaSettings.PREVIEW.arabic;
             previewGujaratiArabic.textContent = DuaSettings.PREVIEW.gujaratiArabic;
@@ -377,9 +397,11 @@
                     arabicFontFamily: arabicFontSelect.value,
                     gujaratiArabicFontFamily: gujaratiArabicFontSelect.value,
                     translationFontFamily: translationFontSelect.value,
+                    duaNameFontFamily: duaNameFontSelect.value,
                     arabicFontSize: DuaSettings.clampFontSize(arabicSizeInput.value),
                     gujaratiArabicFontSize: DuaSettings.clampFontSize(gujaratiArabicSizeInput.value),
-                    translationFontSize: DuaSettings.clampFontSize(translationSizeInput.value)
+                    translationFontSize: DuaSettings.clampFontSize(translationSizeInput.value),
+                    duaNameFontSize: DuaSettings.clampFontSize(duaNameSizeInput.value),
                 };
             }
 
@@ -403,6 +425,7 @@
                 arabicSizeLabel.textContent = current.arabicFontSize;
                 gujaratiArabicSizeLabel.textContent = current.gujaratiArabicFontSize;
                 translationSizeLabel.textContent = current.translationFontSize;
+                duaNameSizeLabel.textContent = current.duaNameFontSize;
             }
 
             function showToast() {
@@ -416,9 +439,11 @@
             arabicFontSelect.addEventListener('change', updatePreview);
             gujaratiArabicFontSelect.addEventListener('change', updatePreview);
             translationFontSelect.addEventListener('change', updatePreview);
+            duaNameFontSelect.addEventListener('change', updatePreview);
             arabicSizeInput.addEventListener('input', updatePreview);
             gujaratiArabicSizeInput.addEventListener('input', updatePreview);
             translationSizeInput.addEventListener('input', updatePreview);
+            duaNameSizeInput.addEventListener('input', updatePreview);
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -434,9 +459,18 @@
                 arabicFontSelect.value = d.arabicFontFamily;
                 gujaratiArabicFontSelect.value = d.gujaratiArabicFontFamily;
                 translationFontSelect.value = d.translationFontFamily;
+                duaNameFontSelect.value = d.duaNameFontFamily;
+                
                 arabicSizeInput.value = d.arabicFontSize;
                 gujaratiArabicSizeInput.value = d.gujaratiArabicFontSize;
                 translationSizeInput.value = d.translationFontSize;
+                duaNameSizeInput.value = d.duaNameFontSize;
+                // Update labels for sizes
+                arabicSizeLabel.textContent = d.arabicFontSize;
+                gujaratiArabicSizeLabel.textContent = d.gujaratiArabicFontSize;
+                translationSizeLabel.textContent = d.translationFontSize;
+                duaNameSizeLabel.textContent = d.duaNameFontSize;
+                
                 updatePreview();
                 DuaSettings.saveSettings(d);
                 showToast();
