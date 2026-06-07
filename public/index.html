@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#aa771c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Dua Reader">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <title>Dua Reader</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Mirza:wght@400;500;600;700&family=Amiri:wght@400;700&family=Lateef:wght@400;700&family=Markazi+Text:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Katibeh&family=Reem+Kufi:wght@400;500;600;700&family=Rakkas&family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Harmattan:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&family=Mukta+Vaani:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-light: #f9f2d5;
+            --gold-mid: #d4af37;
+            --gold-dark: #aa771c;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --bg-cream: #fffdf8;
+            --text-dark: #4a4a4a;
+        }
+
+        body {
+            background-color: #f0ece1;
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Main Container */
+        .ornate-container {
+            background-color: var(--bg-cream);
+            border: 2px solid var(--gold-mid);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+            /* Subtle background pattern approximation */
+            background-image: radial-gradient(var(--gold-light) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Inner border effect */
+        .inner-border {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            margin: 8px;
+            border-radius: 8px;
+            padding-bottom: 2rem;
+        }
+
+        /* Header */
+        .header-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            text-align: center;
+            color: #333;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .gold-divider {
+            height: 6px;
+            background: var(--gold-gradient);
+            width: 100%;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 1rem 1rem 0;
+        }
+
+        .settings-link {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-dark);
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.3rem 0.9rem;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .settings-link:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-dark);
+        }
+
+        /* Content Sections */
+        .dua-card-wrapper {
+            border: 2px solid var(--gold-mid);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 0.5rem;
+            margin: 1rem 0.5rem;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .content-card {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            padding: 0.5rem;
+            margin-bottom: 0.3rem;
+            margin-left: 0;
+            margin-right: 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-dark);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .dynamic-text {
+            font-size: 16px; /* Base size */
+            line-height: 1.8;
+            text-align: justify;
+            transition: font-size 0.3s ease;
+        }
+
+        .arabic-text {
+            /* Naskh style common in Indo-Pak Islamic books, masaajid & dua apps */
+            font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            font-weight: 400;
+            line-height: 2.4;
+            letter-spacing: 0.02em;
+        }
+
+        .arabic-title {
+            font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #333;
+            margin: 0 0 0.5rem 0;
+            direction: rtl;
+            line-height: 1.8;
+        }
+
+        .gujarati-arabic-text {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            font-weight: 400;
+            line-height: 2;
+        }
+
+        .translation-text {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            font-weight: 400;
+        }
+
+        /* Ornaments */
+        .corner-ornament {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold-mid);
+            border-radius: 50%;
+        }
+        .tl { top: 5px; left: 5px; border-right: none; border-bottom: none; }
+        .tr { top: 5px; right: 5px; border-left: none; border-bottom: none; }
+        .bl { bottom: 5px; left: 5px; border-right: none; border-top: none; }
+        .br { bottom: 5px; right: 5px; border-left: none; border-top: none; }
+
+        .small-text{
+            font-size: small;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ornate-container">
+        <div class="inner-border">
+            
+            <div class="corner-ornament tl"></div>
+            <div class="corner-ornament tr"></div>
+            <div class="corner-ornament bl"></div>
+            <div class="corner-ornament br"></div>
+
+            <div class="top-bar">
+                <a href="manage.html" class="settings-link">Manage Duas</a>
+                <a href="settings.html" class="settings-link">Font Settings</a>
+            </div>
+
+            <div id="dynamic-content-container">
+                <!-- Content will be dynamically generated here -->
+            </div>
+
+        </div>
+    </div>
+
+    <script src="dua-settings.js"></script>
+    <script src="dua-data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function() {
+            const contentContainer = document.getElementById('dynamic-content-container');
+
+            DuaSettings.ensureInitialized();
+            const currentSettings = DuaSettings.getSettings();
+
+            function appendSectionCard(parent, title, text, textClass, extraStyle) {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+
+                const heading = document.createElement('h3');
+                heading.className = 'section-title';
+                heading.textContent = title;
+                card.appendChild(heading);
+
+                const paragraph = document.createElement('p');
+                paragraph.className = 'dynamic-text ' + textClass;
+                paragraph.textContent = text;
+                if (extraStyle) {
+                    Object.assign(paragraph.style, extraStyle);
+                }
+                card.appendChild(paragraph);
+                parent.appendChild(card);
+            }
+
+            function renderDuaCards(duaDataArray, settings) {
+                contentContainer.innerHTML = '';
+
+                if (duaDataArray.length === 0) {
+                    contentContainer.innerHTML = '<p class="text-center text-muted">No dua data available. <a href="manage.html">Add duas</a></p>';
+                    return;
+                }
+
+                duaDataArray.forEach(function (dua) {
+                    const duaWrapper = document.createElement('div');
+                    duaWrapper.className = 'dua-card-wrapper';
+
+                    if (settings.showArabic) {
+                        const bismillahHeader = document.createElement('h1');
+                        bismillahHeader.className = 'arabic-title';
+                        bismillahHeader.textContent = 'بِسْمِ ٱللّٰهِ';
+                        duaWrapper.appendChild(bismillahHeader);
+
+                        const divider = document.createElement('div');
+                        divider.className = 'gold-divider';
+                        divider.style.margin = '0 0 1rem 0';
+                        duaWrapper.appendChild(divider);
+                    }
+
+                    if (dua.duaName) {
+                        const duaNameHeader = document.createElement('h2');
+                        duaNameHeader.className = 'section-title';
+                        duaNameHeader.style.fontSize = '1.5rem';
+                        duaNameHeader.style.marginBottom = '1rem';
+                        duaNameHeader.textContent = dua.duaName;
+                        duaWrapper.appendChild(duaNameHeader);
+                    }
+
+                    if (settings.showArabic && dua.arabicText) {
+                        appendSectionCard(duaWrapper, 'Arabic', dua.arabicText, 'arabic-text', {
+                            textAlign: 'center',
+                            direction: 'rtl'
+                        });
+                    }
+
+                    if (settings.showGujaratiArabic && dua.gujaratiArabicText) {
+                        appendSectionCard(duaWrapper, 'Gujarati Arabic', dua.gujaratiArabicText, 'gujarati-arabic-text', {
+                            textAlign: 'center'
+                        });
+                    }
+
+                    if (settings.showTranslation && dua.translationText) {
+                        appendSectionCard(duaWrapper, 'Translation', dua.translationText, 'translation-text');
+                    }
+
+                    contentContainer.appendChild(duaWrapper);
+                });
+            }
+
+            contentContainer.innerHTML = '<p class="text-center text-muted py-4">Loading duas…</p>';
+
+            try {
+                await DuaData.init();
+                renderDuaCards(DuaData.getDuas(), currentSettings);
+                DuaSettings.applyTypography(currentSettings);
+            } catch (err) {
+                contentContainer.innerHTML = '<p class="text-center text-danger py-4">Could not load duas. Open the app once online, or add duas from Manage Duas.</p>';
+                console.error(err);
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="pwa-register.js"></script>
+</body>
+</html>

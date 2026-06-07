@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#aa771c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <title>Font Settings — Dua Reader</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,500&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Mirza:wght@400;500;600;700&family=Amiri:wght@400;700&family=Lateef:wght@400;700&family=Markazi+Text:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Katibeh&family=Reem+Kufi:wght@400;500;600;700&family=Rakkas&family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Harmattan:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&family=Mukta+Vaani:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-light: #f9f2d5;
+            --gold-mid: #d4af37;
+            --gold-dark: #aa771c;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --bg-cream: #fffdf8;
+            --text-dark: #4a4a4a;
+        }
+
+        body {
+            background-color: #f0ece1;
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .ornate-container {
+            background-color: var(--bg-cream);
+            border: 2px solid var(--gold-mid);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 640px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-image: radial-gradient(var(--gold-light) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .inner-border {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            margin: 8px;
+            border-radius: 8px;
+            padding: 1.5rem 1.25rem 2rem;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-dark);
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .gold-divider {
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 1rem 0 1.5rem;
+        }
+
+        .settings-card {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .settings-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-dark);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-select, .form-range {
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .form-select:focus {
+            border-color: var(--gold-mid);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+
+        .size-value {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-dark);
+            font-weight: 700;
+            min-width: 2.5rem;
+            text-align: right;
+        }
+
+        .preview-box {
+            border: 1px dashed rgba(212, 175, 55, 0.6);
+            border-radius: 8px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 0.75rem;
+        }
+
+        .preview-arabic {
+            direction: rtl;
+            text-align: center;
+            line-height: 2.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .preview-gujarati-arabic {
+            text-align: center;
+            line-height: 2;
+            margin-bottom: 0.75rem;
+        }
+
+        .preview-translation {
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .visibility-option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .visibility-option:last-child {
+            border-bottom: none;
+        }
+
+        .visibility-option input[type="checkbox"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var(--gold-dark);
+        }
+
+        .visibility-option label {
+            margin: 0;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .gold-btn {
+            background: var(--gold-gradient);
+            border: none;
+            color: #5a3d00;
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .gold-btn:active {
+            transform: scale(0.97);
+        }
+
+        .gold-btn-outline {
+            background: transparent;
+            border: 1px solid var(--gold-mid);
+            color: var(--gold-dark);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .save-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--gold-dark);
+            color: #fff;
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            z-index: 100;
+        }
+
+        .save-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--gold-dark);
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: var(--gold-mid);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ornate-container">
+        <div class="inner-border">
+
+            <div class="nav-bar">
+                <a href="index.html" class="gold-btn gold-btn-outline" style="font-size: 0.85rem; padding: 0.35rem 0.9rem;">← Reader</a>
+                <div class="d-flex gap-2 align-items-center flex-wrap">
+                    <a href="manage.html" class="gold-btn gold-btn-outline" style="font-size: 0.85rem; padding: 0.35rem 0.9rem;">Manage Duas</a>
+                    <span class="text-muted small">Saved in browser</span>
+                </div>
+            </div>
+
+            <h1 class="page-title">Font Settings</h1>
+            <div class="gold-divider"></div>
+
+            <form id="settings-form">
+
+                <div class="settings-card">
+                    <h3>Show / Hide Sections</h3>
+                    <div class="visibility-option">
+                        <input type="checkbox" id="show-arabic" checked>
+                        <label for="show-arabic">Show Arabic</label>
+                    </div>
+                    <div class="visibility-option">
+                        <input type="checkbox" id="show-gujarati-arabic" checked>
+                        <label for="show-gujarati-arabic">Show Gujarati Arabic</label>
+                    </div>
+                    <div class="visibility-option">
+                        <input type="checkbox" id="show-translation" checked>
+                        <label for="show-translation">Show Translation</label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Arabic Font</h3>
+                    <label class="form-label" for="arabic-font">Choose font</label>
+                    <select id="arabic-font" class="form-select mb-3"></select>
+
+                    <label class="form-label" for="arabic-size">Default size</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range" id="arabic-size" class="form-range flex-grow-1" min="28" max="100" value="28">
+                        <span id="arabic-size-label" class="size-value">28</span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Gujarati Arabic Font</h3>
+                    <p class="text-muted small mb-2">Arabic language written in Gujarati script</p>
+                    <label class="form-label" for="gujarati-arabic-font">Choose font</label>
+                    <select id="gujarati-arabic-font" class="form-select mb-3"></select>
+
+                    <label class="form-label" for="gujarati-arabic-size">Default size</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range" id="gujarati-arabic-size" class="form-range flex-grow-1" min="28" max="100" value="28">
+                        <span id="gujarati-arabic-size-label" class="size-value">28</span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Translation Font</h3>
+                    <label class="form-label" for="translation-font">Choose font</label>
+                    <select id="translation-font" class="form-select mb-3"></select>
+
+                    <label class="form-label" for="translation-size">Default size</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range" id="translation-size" class="form-range flex-grow-1" min="28" max="100" value="28">
+                        <span id="translation-size-label" class="size-value">28</span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Live Preview</h3>
+                    <div class="preview-box">
+                        <p id="preview-arabic" class="preview-arabic mb-0"></p>
+                        <p id="preview-gujarati-arabic" class="preview-gujarati-arabic mb-0"></p>
+                        <p id="preview-translation" class="preview-translation mb-0"></p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-center flex-wrap mt-3">
+                    <button type="submit" class="gold-btn">Save Settings</button>
+                    <button type="button" id="btn-reset" class="gold-btn gold-btn-outline">Reset to Defaults</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div id="save-toast" class="save-toast">Settings saved</div>
+
+    <script src="dua-settings.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('settings-form');
+            const showArabicCheck = document.getElementById('show-arabic');
+            const showGujaratiArabicCheck = document.getElementById('show-gujarati-arabic');
+            const showTranslationCheck = document.getElementById('show-translation');
+            const arabicFontSelect = document.getElementById('arabic-font');
+            const gujaratiArabicFontSelect = document.getElementById('gujarati-arabic-font');
+            const translationFontSelect = document.getElementById('translation-font');
+            const arabicSizeInput = document.getElementById('arabic-size');
+            const gujaratiArabicSizeInput = document.getElementById('gujarati-arabic-size');
+            const translationSizeInput = document.getElementById('translation-size');
+            const arabicSizeLabel = document.getElementById('arabic-size-label');
+            const gujaratiArabicSizeLabel = document.getElementById('gujarati-arabic-size-label');
+            const translationSizeLabel = document.getElementById('translation-size-label');
+            const previewArabic = document.getElementById('preview-arabic');
+            const previewGujaratiArabic = document.getElementById('preview-gujarati-arabic');
+            const previewTranslation = document.getElementById('preview-translation');
+            const btnReset = document.getElementById('btn-reset');
+            const saveToast = document.getElementById('save-toast');
+
+            DuaSettings.ensureInitialized();
+            const settings = DuaSettings.getSettings();
+
+            [arabicSizeInput, gujaratiArabicSizeInput, translationSizeInput].forEach(function (input) {
+                input.min = DuaSettings.FONT_SIZE_MIN;
+                input.max = DuaSettings.FONT_SIZE_MAX;
+            });
+
+            showArabicCheck.checked = settings.showArabic;
+            showGujaratiArabicCheck.checked = settings.showGujaratiArabic;
+            showTranslationCheck.checked = settings.showTranslation;
+
+            DuaSettings.populateSelect(arabicFontSelect, DuaSettings.ARABIC_FONTS, settings.arabicFontFamily);
+            DuaSettings.populateSelect(gujaratiArabicFontSelect, DuaSettings.GUJARATI_ARABIC_FONTS, settings.gujaratiArabicFontFamily);
+            DuaSettings.populateSelect(translationFontSelect, DuaSettings.TRANSLATION_FONTS, settings.translationFontFamily);
+
+            arabicSizeInput.value = settings.arabicFontSize;
+            gujaratiArabicSizeInput.value = settings.gujaratiArabicFontSize;
+            translationSizeInput.value = settings.translationFontSize;
+            arabicSizeLabel.textContent = settings.arabicFontSize;
+            gujaratiArabicSizeLabel.textContent = settings.gujaratiArabicFontSize;
+            translationSizeLabel.textContent = settings.translationFontSize;
+
+            previewArabic.textContent = DuaSettings.PREVIEW.arabic;
+            previewGujaratiArabic.textContent = DuaSettings.PREVIEW.gujaratiArabic;
+            previewTranslation.textContent = DuaSettings.PREVIEW.translation;
+
+            function readFormSettings() {
+                return {
+                    showArabic: showArabicCheck.checked,
+                    showGujaratiArabic: showGujaratiArabicCheck.checked,
+                    showTranslation: showTranslationCheck.checked,
+                    arabicFontFamily: arabicFontSelect.value,
+                    gujaratiArabicFontFamily: gujaratiArabicFontSelect.value,
+                    translationFontFamily: translationFontSelect.value,
+                    arabicFontSize: DuaSettings.clampFontSize(arabicSizeInput.value),
+                    gujaratiArabicFontSize: DuaSettings.clampFontSize(gujaratiArabicSizeInput.value),
+                    translationFontSize: DuaSettings.clampFontSize(translationSizeInput.value)
+                };
+            }
+
+            function updatePreview() {
+                const current = readFormSettings();
+                const arabicFont = DuaSettings.findArabicFont(current.arabicFontFamily);
+                const gujaratiArabicFont = DuaSettings.findGujaratiArabicFont(current.gujaratiArabicFontFamily);
+                const translationFont = DuaSettings.findTranslationFont(current.translationFontFamily);
+
+                previewArabic.style.display = current.showArabic ? 'block' : 'none';
+                previewGujaratiArabic.style.display = current.showGujaratiArabic ? 'block' : 'none';
+                previewTranslation.style.display = current.showTranslation ? 'block' : 'none';
+
+                previewArabic.style.fontFamily = arabicFont.family;
+                previewArabic.style.fontSize = current.arabicFontSize + 'px';
+                previewGujaratiArabic.style.fontFamily = gujaratiArabicFont.family;
+                previewGujaratiArabic.style.fontSize = current.gujaratiArabicFontSize + 'px';
+                previewTranslation.style.fontFamily = translationFont.family;
+                previewTranslation.style.fontSize = current.translationFontSize + 'px';
+
+                arabicSizeLabel.textContent = current.arabicFontSize;
+                gujaratiArabicSizeLabel.textContent = current.gujaratiArabicFontSize;
+                translationSizeLabel.textContent = current.translationFontSize;
+            }
+
+            function showToast() {
+                saveToast.classList.add('show');
+                setTimeout(function () { saveToast.classList.remove('show'); }, 2000);
+            }
+
+            showArabicCheck.addEventListener('change', updatePreview);
+            showGujaratiArabicCheck.addEventListener('change', updatePreview);
+            showTranslationCheck.addEventListener('change', updatePreview);
+            arabicFontSelect.addEventListener('change', updatePreview);
+            gujaratiArabicFontSelect.addEventListener('change', updatePreview);
+            translationFontSelect.addEventListener('change', updatePreview);
+            arabicSizeInput.addEventListener('input', updatePreview);
+            gujaratiArabicSizeInput.addEventListener('input', updatePreview);
+            translationSizeInput.addEventListener('input', updatePreview);
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                DuaSettings.saveSettings(readFormSettings());
+                showToast();
+            });
+
+            btnReset.addEventListener('click', function () {
+                const d = DuaSettings.DEFAULTS;
+                showArabicCheck.checked = d.showArabic;
+                showGujaratiArabicCheck.checked = d.showGujaratiArabic;
+                showTranslationCheck.checked = d.showTranslation;
+                arabicFontSelect.value = d.arabicFontFamily;
+                gujaratiArabicFontSelect.value = d.gujaratiArabicFontFamily;
+                translationFontSelect.value = d.translationFontFamily;
+                arabicSizeInput.value = d.arabicFontSize;
+                gujaratiArabicSizeInput.value = d.gujaratiArabicFontSize;
+                translationSizeInput.value = d.translationFontSize;
+                updatePreview();
+                DuaSettings.saveSettings(d);
+                showToast();
+            });
+
+            updatePreview();
+        });
+    </script>
+    <script src="pwa-register.js"></script>
+</body>
+</html>

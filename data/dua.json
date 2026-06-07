@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dua-morning-bismillah",
+    "duaName": "Morning Dua",
+    "arabicText": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+    "gujaratiArabicText": "બિસ્મિલ્લાહિર રહમાનિર રહીમ",
+    "translationText": "In the name of Allah, the Most Gracious, the Most Merciful"
+  },
+  {
+    "id": "dua-evening-hamd",
+    "duaName": "Evening Prayer",
+    "arabicText": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+    "gujaratiArabicText": "અલહમ્દુ લિલ્લાહિ રબ્બિલ આલમીન",
+    "translationText": "Praise be to Allah, Lord of all the worlds f"
+  }
+]
