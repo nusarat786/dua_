@@ -1,0 +1,9 @@
+{
+  "appId": "com.duareader.app",
+  "appName": "Dua Reader",
+  "webDir": "public",
+  "server": {
+    "url": "https://dua-rbyl.onrender.com",
+    "cleartext": false
+  }
+}
