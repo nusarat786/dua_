@@ -356,7 +356,59 @@
         }
 
         /* Mobile specific design details */
-        @media (max-width: 768px) {
+        @media (max-width: 768px), (orientation: landscape) and (max-height: 560px) {
+            body {
+                padding: 0;
+                align-items: stretch;
+                background-color: var(--bg-cream);
+            }
+
+            .ornate-container {
+                min-height: 100vh;
+                border: 1px solid rgba(212, 175, 55, 0.45);
+                border-radius: 0;
+                box-shadow: none;
+                background-image: none;
+            }
+
+            .inner-border {
+                border: 1px solid rgba(212, 175, 55, 0.22);
+                margin: 3px;
+                min-height: calc(100vh - 6px);
+                padding-bottom: 0.35rem;
+            }
+
+            .corner-ornament {
+                display: none;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 0.35rem;
+                padding: 0.75rem 0.6rem 0.45rem;
+            }
+
+            .brand-container,
+            .nav-links {
+                gap: 0.35rem;
+            }
+
+            .header-brand {
+                font-size: 1.75rem;
+                line-height: 1;
+            }
+
+            .settings-link,
+            .gold-btn {
+                font-size: 0.72rem;
+                padding: 0.28rem 0.55rem;
+            }
+
+            #btn-toggle-sidebar {
+                display: inline-block !important;
+            }
+
             .sidebar {
                 position: fixed;
                 top: 0;
@@ -382,12 +434,73 @@
             }
 
             .content-panel {
-                padding: 1rem;
-                max-height: 75vh;
+                background-color: transparent;
+                padding: 0.35rem;
+                max-height: none;
             }
 
             .dua-card-wrapper {
-                padding: 1rem;
+                background: rgba(255, 255, 255, 0.58);
+                border: 1px solid rgba(212, 175, 55, 0.32);
+                border-radius: 8px;
+                margin-bottom: 0.45rem;
+                max-width: none;
+                padding: 0.3rem;
+                box-shadow: none;
+            }
+
+            .content-card {
+                background: rgba(255, 255, 255, 0.68);
+                border-left: 1px solid rgba(212, 175, 55, 0.16);
+                border-right: 1px solid rgba(212, 175, 55, 0.16);
+                border-color: rgba(212, 175, 55, 0.22);
+                border-radius: 6px;
+                margin-bottom: 0.4rem;
+                padding: 0.6rem 0.35rem;
+            }
+
+            .section-title {
+                font-size: 0.76rem;
+                margin-bottom: 0.45rem;
+            }
+
+            .dua-name.section-title {
+                margin-bottom: 0.55rem !important;
+            }
+
+            .dynamic-text {
+                overflow-wrap: anywhere;
+                word-break: normal;
+            }
+
+            .arabic-text {
+                line-height: 2.05;
+                letter-spacing: 0;
+            }
+
+            .gujarati-arabic-text {
+                line-height: 1.75;
+            }
+
+            .translation-text {
+                line-height: 1.65;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .content-panel {
+                padding-left: 0.25rem;
+                padding-right: 0.25rem;
+            }
+
+            .dua-card-wrapper {
+                padding-left: 0.22rem;
+                padding-right: 0.22rem;
+            }
+
+            .content-card {
+                padding-left: 0.25rem;
+                padding-right: 0.25rem;
             }
         }
     </style>
